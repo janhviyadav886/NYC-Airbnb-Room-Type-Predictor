@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StayType: room type predictor</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>What kind of stay is it?</h1>
+  <p>Describe a New York listing and the model tells you its room type.</p>
+  <div id="skyline" aria-hidden="true"></div>
+</header>
+<main>
+<form id="form">
+  <fieldset><legend>Location</legend>
+    <label>Borough<select name="neighbourhood_group" id="borough"></select></label>
+    <label>Neighbourhood<select name="neighbourhood" id="hood"></select></label>
+    <label>Latitude<input name="latitude" type="number" step="any" min="-90" max="90" required></label>
+    <label>Longitude<input name="longitude" type="number" step="any" min="-180" max="180" required></label>
+  </fieldset>
+  <fieldset><legend>Price and stay</legend>
+    <label class="wide">Price per night: <output id="priceOut">$120</output>
+      <input id="slider" type="range" min="10" max="1000" value="120" aria-label="Price slider">
+      <input name="price" id="price" type="number" step="any" min="1" value="120" required></label>
+    <label>Minimum nights<input name="minimum_nights" type="number" min="1" max="365" value="2" required></label>
+    <label>Days available per year<input name="availability_365" type="number" min="0" max="365" value="180" required></label>
+  </fieldset>
+  <fieldset><legend>Reviews and host</legend>
+    <label>Total reviews<input name="number_of_reviews" type="number" min="0" value="25" required></label>
+    <label>Reviews per month<input name="reviews_per_month" type="number" step="any" min="0" value="1.2" required></label>
+    <label class="wide">Listings by this host<input name="calculated_host_listings_count" type="number" min="0" value="1" required></label>
+  </fieldset>
+  <button id="btn">Predict room type</button>
+</form>
+<aside id="result" aria-live="polite">
+  <div id="icon">🗝️</div>
+  <h2 id="title">Your result appears here</h2>
+  <p id="note">Fill in the details, then press “Predict room type”.</p>
+  <div id="bars"></div>
+</aside>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
