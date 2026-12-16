@@ -1,4 +1,4 @@
-const API = "https://nyc-airbnb-room-type-predictor-ng0i.onrender.com";
+const API = "https://nyc-airbnb-room-type-predictor-ng0i.onrender.com/predict";
 const $ = id => document.getElementById(id);
 
 // borough: [latitude, longitude, neighbourhoods known to the model]
