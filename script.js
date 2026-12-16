@@ -1,4 +1,4 @@
-const API = "http://127.0.0.1:8000/predict";
+const API = "https://nyc-airbnb-room-type-predictor-ng0i.onrender.com";
 const $ = id => document.getElementById(id);
 
 // borough: [latitude, longitude, neighbourhoods known to the model]
