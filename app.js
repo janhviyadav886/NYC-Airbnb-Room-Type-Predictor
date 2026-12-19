@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8000"; // your FastAPI server
+const API_URL = "https://nyc-airbnb-room-type-predictor-3-erdc.onrender.com"; // your FastAPI server
 const $ = s => document.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
